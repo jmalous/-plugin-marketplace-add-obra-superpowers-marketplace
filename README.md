@@ -111,6 +111,29 @@ npx skills add obra/superpowers
 
 ---
 
+### Brainstorming
+
+**Description:** Structured brainstorming skill from obra/superpowers for generating, organizing, and evaluating ideas
+
+**Install:**
+```bash
+/plugin install brainstorming@obra-superpowers-marketplace
+```
+
+Or directly:
+```bash
+npx skills add https://github.com/obra/superpowers --skill brainstorming
+```
+
+**What you get:**
+- Structured ideation techniques
+- Idea generation, organization, and evaluation
+- Part of the obra/superpowers core library
+
+**Repository:** https://github.com/obra/superpowers
+
+---
+
 ### Double Shot Latte
 
 **Description:** Stop 'Would you like me to continue?' interruptions

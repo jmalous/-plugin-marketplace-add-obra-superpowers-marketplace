@@ -68,6 +68,17 @@
       "description": "Stop 'Would you like me to continue?' interruptions. Automatically evaluates whether Claude should continue working using Claude-judged decision making.",
       "version": "1.2.0",
       "strict": true
+    },
+    {
+      "name": "brainstorming",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git"
+      },
+      "skill": "brainstorming",
+      "description": "Structured brainstorming skill from obra/superpowers. Helps generate, organize, and evaluate ideas using proven ideation techniques.",
+      "version": "5.1.0",
+      "strict": true
     }
   ]
 }
