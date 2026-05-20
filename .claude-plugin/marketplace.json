@@ -1,0 +1,73 @@
+{
+  "name": "obra-superpowers-marketplace",
+  "owner": {
+    "name": "jmalous",
+    "email": "jmalousturk@gmail.com"
+  },
+  "metadata": {
+    "description": "Curated Claude Code plugins featuring obra/superpowers skills, workflows, and productivity tools",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git"
+      },
+      "description": "Core skills library: TDD, debugging, collaboration patterns, and proven techniques",
+      "version": "5.1.0",
+      "strict": true
+    },
+    {
+      "name": "superpowers-chrome",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers-chrome.git"
+      },
+      "description": "Direct Chrome DevTools Protocol access via 'browsing' skill. Skill mode (CLI commands) + MCP mode (single use_browser tool). Zero dependencies, auto-starts Chrome.",
+      "version": "2.1.0",
+      "strict": true
+    },
+    {
+      "name": "elements-of-style",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/the-elements-of-style.git"
+      },
+      "description": "Writing guidance based on William Strunk Jr.'s The Elements of Style (1918) - foundational rules for clear, concise, grammatically correct writing",
+      "version": "1.0.0",
+      "strict": true
+    },
+    {
+      "name": "episodic-memory",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/episodic-memory.git"
+      },
+      "description": "Semantic search for Claude Code and Codex conversations. Remember past discussions, decisions, and patterns across sessions. Gives you memory that persists between sessions.",
+      "version": "1.4.1",
+      "strict": true
+    },
+    {
+      "name": "superpowers-developing-for-claude-code",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers-developing-for-claude-code.git"
+      },
+      "description": "Skills and resources for developing Claude Code plugins, skills, MCP servers, and extensions. Includes comprehensive official documentation and self-update mechanism.",
+      "version": "0.3.1",
+      "strict": true
+    },
+    {
+      "name": "double-shot-latte",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/double-shot-latte.git"
+      },
+      "description": "Stop 'Would you like me to continue?' interruptions. Automatically evaluates whether Claude should continue working using Claude-judged decision making.",
+      "version": "1.2.0",
+      "strict": true
+    }
+  ]
+}
