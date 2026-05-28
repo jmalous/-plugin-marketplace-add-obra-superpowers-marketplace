@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxHair – Επαγγελματικά Προϊόντα Κομμωτηρίου</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --card: #1e1e1e;
+      --border: #2a2a2a;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --text: #f0f0f0;
+      --muted: #888;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 6%;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .logo span { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #000 !important;
+      padding: .45rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background .25s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 6% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 620px; position: relative; z-index: 1; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      padding: .3rem .9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .accent { color: var(--gold); }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+      max-width: 500px;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: .8rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 6rem 6%; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--surface); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.8rem;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      border-color: rgba(201,168,76,0.35);
+    }
+
+    .product-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: .6rem;
+    }
+
+    .product-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .product-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+      padding: .2rem .7rem;
+    }
+
+    /* ── ABOUT / FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .features-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .feature-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: .2rem; }
+    .feature-item p { font-size: 0.87rem; color: var(--muted); }
+
+    .about-visual {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .visual-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .visual-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .visual-row span { font-size: 0.9rem; }
+    .visual-row .val { margin-left: auto; color: var(--gold); font-weight: 700; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--surface); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+
+    .testimonial-card q {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.75;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #8b5e1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #000;
+    }
+
+    .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+    .reviewer-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 { font-size: 0.88rem; color: var(--muted); margin-bottom: .1rem; }
+    .contact-item p { font-size: 0.95rem; }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+
+    input, textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .85rem 1rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .25s;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus { border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 130px; }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    footer .logo { font-size: 1.2rem; }
+    footer p { font-size: 0.83rem; color: var(--muted); }
+
+    .footer-links { display: flex; gap: 1.8rem; }
+    .footer-links a {
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Lux<span>Hair</span></a>
+    <ul class="nav-links">
+      <li><a href="#products">Προϊόντα</a></li>
+      <li><a href="#about">Σχετικά</a></li>
+      <li><a href="#testimonials">Κριτικές</a></li>
+      <li><a href="#contact" class="nav-cta">Επικοινωνία</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">✦ Επαγγελματική Φροντίδα Μαλλιών</span>
+      <h1>Τα καλύτερα<br>προϊόντα για το<br><span class="accent">κομμωτήριό σας</span></h1>
+      <p>Επαγγελματικές φόρμουλες για κομμωτές που απαιτούν αποτελέσματα. Ανακαλύψτε τη νέα γενιά προϊόντων περιποίησης μαλλιών.</p>
+      <div class="btn-group">
+        <a href="#products" class="btn btn-primary">Δείτε τα Προϊόντα</a>
+        <a href="#contact" class="btn btn-outline">Επικοινωνήστε μαζί μας</a>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Κομμωτήρια</div>
+        </div>
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Χρόνια εμπειρίας</div>
+        </div>
+        <div>
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Ικανοποίηση πελατών</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="reveal">
+      <p class="section-tag">✦ Η Συλλογή μας</p>
+      <h2 class="section-title">Επαγγελματικά Προϊόντα</h2>
+      <p class="section-sub">Όλα τα προϊόντα μας σχεδιάζονται αποκλειστικά για επαγγελματίες κομμωτές.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-icon">💆</div>
+        <h3>Θεραπείες Κεράτινης</h3>
+        <p>Επαναφέρουν λάμψη και λειότητα στα πιο ταλαιπωρημένα μαλλιά. Αποτέλεσμα που διαρκεί έως 5 μήνες.</p>
+        <span class="product-tag">Bestseller</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🎨</div>
+        <h3>Βαφές & Χρωματισμός</h3>
+        <p>Πλούσια χρώματα με προηγμένη τεχνολογία για έντονη κάλυψη και ελάχιστη ζημιά στην τρίχα.</p>
+        <span class="product-tag">Νέο</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">✨</div>
+        <h3>Σαμπουάν & Conditioner</h3>
+        <p>Επαγγελματικές φόρμουλες για κάθε τύπο μαλλιών. Καθαρισμός και ενυδάτωση σε κάθε λούσιμο.</p>
+        <span class="product-tag">Professional</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🌿</div>
+        <h3>Φυτικές Μάσκες</h3>
+        <p>Βαθιά αναζωογόνηση με φυτικά εκχυλίσματα. Ιδανικό για εβδομαδιαία περιποίηση στο σαλόνι.</p>
+        <span class="product-tag">Organic</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">💨</div>
+        <h3>Styling & Φινίρισμα</h3>
+        <p>Σπρέι, κρέμες και λάδια για το τέλειο αποτέλεσμα. Δυνατό κράτημα χωρίς βάρος.</p>
+        <span class="product-tag">Pro Style</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">💊</div>
+        <h3>Αμπούλες & Serum</h3>
+        <p>Συμπυκνωμένες θεραπείες για έντονη αποκατάσταση. Ορατό αποτέλεσμα από την πρώτη εφαρμογή.</p>
+        <span class="product-tag">Intensive</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="features-grid">
+      <div>
+        <div class="reveal">
+          <p class="section-tag">✦ Γιατί LuxHair</p>
+          <h2 class="section-title">Ποιότητα που μιλά από μόνη της</h2>
+          <p class="section-sub">Είμαστε αφοσιωμένοι στην παροχή επαγγελματικών λύσεων για κάθε κομμωτή.</p>
+        </div>
+        <div class="features-list">
+          <div class="feature-item reveal">
+            <div class="feature-icon">🧪</div>
+            <div>
+              <h4>Δερματολογικά Ελεγμένα</h4>
+              <p>Όλα τα προϊόντα μας έχουν πιστοποίηση από ανεξάρτητα δερματολογικά εργαστήρια.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal">
+            <div class="feature-icon">🌍</div>
+            <div>
+              <h4>Παραγωγή στην Ελλάδα</h4>
+              <p>Φτιαγμένα στην Ελλάδα με τοπικές πρώτες ύλες και σεβασμό στο περιβάλλον.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal">
+            <div class="feature-icon">🚚</div>
+            <div>
+              <h4>Γρήγορη Παράδοση</h4>
+              <p>Παράδοση σε 24–48 ώρες σε όλη την Ελλάδα. Δωρεάν για παραγγελίες άνω των €80.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal">
+            <div class="feature-icon">🤝</div>
+            <div>
+              <h4>Υποστήριξη Επαγγελματιών</h4>
+              <p>Εκπαίδευση, demos και αποκλειστικές τιμές για επαγγελματίες κομμωτές.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div style="font-size:0.8rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:.5rem;">Απόδοση Προϊόντων</div>
+        <div class="visual-row">
+          <div class="visual-dot"></div>
+          <span>Ενυδάτωση</span>
+          <span class="val">97%</span>
+        </div>
+        <div class="visual-row">
+          <div class="visual-dot" style="background:#888"></div>
+          <span>Κάλυψη Βαφής</span>
+          <span class="val">100%</span>
+        </div>
+        <div class="visual-row">
+          <div class="visual-dot"></div>
+          <span>Διάρκεια Κεράτινης</span>
+          <span class="val">5 Μήνες</span>
+        </div>
+        <div class="visual-row">
+          <div class="visual-dot" style="background:#888"></div>
+          <span>Ικανοποίηση Πελατών</span>
+          <span class="val">98%</span>
+        </div>
+        <div class="visual-row">
+          <div class="visual-dot"></div>
+          <span>Εργαστηριακές Δοκιμές</span>
+          <span class="val">✓ Πιστοποιημένο</span>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:.5rem; text-align:center;">Γίνετε Συνεργάτης →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="reveal" style="text-align:center; max-width:560px; margin:0 auto 3rem;">
+      <p class="section-tag">✦ Τι λένε οι πελάτες μας</p>
+      <h2 class="section-title">Κριτικές Κομμωτών</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <q>Τα προϊόντα LuxHair άλλαξαν τον τρόπο που δουλεύω. Η κεράτινη είναι απίστευτη — τα αποτελέσματα μιλούν από μόνα τους.</q>
+        <div class="reviewer">
+          <div class="avatar">ΑΠ</div>
+          <div>
+            <div class="reviewer-name">Αθηνά Παπαδοπούλου</div>
+            <div class="reviewer-role">Κομμώτρια, Αθήνα</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <q>Οι βαφές έχουν απίθανα χρώματα και κρατάνε πολύ. Οι πελάτες μου επιστρέφουν ξανά και ξανά. Συνιστώ ανεπιφύλακτα!</q>
+        <div class="reviewer">
+          <div class="avatar">ΜΚ</div>
+          <div>
+            <div class="reviewer-name">Μαρία Κωνσταντίνου</div>
+            <div class="reviewer-role">Κομμώτρια, Θεσσαλονίκη</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <q>Η εξυπηρέτηση είναι άψογη και η παράδοση πάντα στην ώρα. Τα σαμπουάν είναι τα καλύτερα που έχω χρησιμοποιήσει στην καριέρα μου.</q>
+        <div class="reviewer">
+          <div class="avatar">ΝΣ</div>
+          <div>
+            <div class="reviewer-name">Νίκος Στεφανίδης</div>
+            <div class="reviewer-role">Barber & Stylist, Πάτρα</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrapper">
+      <div>
+        <div class="reveal">
+          <p class="section-tag">✦ Επικοινωνία</p>
+          <h2 class="section-title">Ας μιλήσουμε</h2>
+          <p class="section-sub">Είμαστε εδώ για κάθε ερώτηση, παραγγελία ή συνεργασία.</p>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Διεύθυνση</h4>
+              <p>Λεωφόρος Κηφισίας 120, Αθήνα 11526</p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Τηλέφωνο</h4>
+              <p>210 123 4567</p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@luxhair.gr</p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Ωράριο</h4>
+              <p>Δευτ–Παρ: 09:00–18:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="reveal" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Όνομα & Επώνυμο" required />
+        <input type="email" placeholder="Email" required />
+        <input type="tel" placeholder="Τηλέφωνο (προαιρετικό)" />
+        <textarea placeholder="Το μήνυμά σας…" required></textarea>
+        <button type="submit" class="btn btn-primary">Αποστολή Μηνύματος →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo">Lux<span>Hair</span></a>
+    <p>© 2026 LuxHair. Όλα τα δικαιώματα διατηρούνται.</p>
+    <div class="footer-links">
+      <a href="#products">Προϊόντα</a>
+      <a href="#about">Σχετικά</a>
+      <a href="#contact">Επικοινωνία</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✓ Εστάλη!';
+      btn.style.background = '#2d6a2d';
+      setTimeout(() => {
+        btn.textContent = 'Αποστολή Μηνύματος →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
