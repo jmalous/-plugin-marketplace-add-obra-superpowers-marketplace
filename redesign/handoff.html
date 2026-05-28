@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hairmod Atelier — Developer Handoff</title>
+<style>
+/* Hairmod Redesign — Both Directions Token System */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────────── */
+/* SHARED RESETS                                                          */
+/* ─────────────────────────────────────────────────────────────────────── */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  background: #0A0A0F;
+  color: #E0E0F0;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+.tabular { font-variant-numeric: tabular-nums; }
+.mono { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* ─────────────────────────────────────────────────────────────────────── */
+/* DIRECTION A — "ATELIER" (refined dark editorial)                       */
+/* ─────────────────────────────────────────────────────────────────────── */
+
+.atelier {
+  /* surfaces */
+  --bg: #0D0F13;
+  --bg-elev: #15181E;
+  --bg-raised: #1C2029;
+  --bg-hover: #232831;
+  --border: #232833;
+  --border-strong: #303744;
+  --border-soft: #1B1F26;
+
+  /* text */
+  --text: #F4F1EA;
+  --text-2: #B6AFA1;
+  --text-3: #756E62;
+  --text-4: #4B463D;
+
+  /* brand */
+  --copper: #C77B4A;
+  --copper-2: #D9905E;
+  --copper-soft: rgba(199, 123, 74, 0.12);
+  --copper-strong: rgba(199, 123, 74, 0.32);
+
+  /* semantic */
+  --ok: #7CAE7A;
+  --ok-soft: rgba(124, 174, 122, 0.14);
+  --warn: #D9A24A;
+  --warn-soft: rgba(217, 162, 74, 0.14);
+  --danger: #C76B6B;
+  --danger-soft: rgba(199, 107, 107, 0.14);
+  --info: #6B95C2;
+  --info-soft: rgba(107, 149, 194, 0.14);
+  --violet: #A37BC2;
+  --violet-soft: rgba(163, 123, 194, 0.14);
+
+  /* tiers */
+  --tier-1: #C77B4A;
+  --tier-2: #D9A24A;
+  --tier-3: #6B7480;
+
+  /* typography */
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', monospace;
+
+  /* radii / shadow */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --shadow-soft: 0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 24px -8px rgba(0,0,0,0.4);
+  --shadow-pop: 0 20px 50px -20px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+/* ─────────────────────────────────────────────────────────────────────── */
+/* DIRECTION B — "WORKSTATION" (light, dense, Linear-like)                */
+/* ─────────────────────────────────────────────────────────────────────── */
+
+.workstation {
+  /* surfaces */
+  --bg: #FAFAF7;
+  --bg-elev: #FFFFFF;
+  --bg-raised: #FFFFFF;
+  --bg-hover: #F4F3EE;
+  --bg-sub: #F0EFE9;
+  --border: #E5E3DC;
+  --border-strong: #C9C5BA;
+  --border-soft: #ECEAE3;
+
+  /* text */
+  --text: #15171A;
+  --text-2: #5B5E63;
+  --text-3: #8E9094;
+  --text-4: #B8BABE;
+
+  /* brand */
+  --primary: #1F3D2E;          /* deep forest — money/trust */
+  --primary-2: #2B5645;
+  --primary-soft: rgba(31, 61, 46, 0.06);
+  --primary-strong: rgba(31, 61, 46, 0.14);
+  --accent: #E2613D;            /* warm coral, used sparingly */
+  --accent-soft: rgba(226, 97, 61, 0.08);
+
+  /* semantic */
+  --ok: #2E7D5B;
+  --ok-soft: rgba(46, 125, 91, 0.08);
+  --warn: #B47216;
+  --warn-soft: rgba(180, 114, 22, 0.08);
+  --danger: #B83A3A;
+  --danger-soft: rgba(184, 58, 58, 0.08);
+  --info: #1E4C82;
+  --info-soft: rgba(30, 76, 130, 0.08);
+  --violet: #694E94;
+  --violet-soft: rgba(105, 78, 148, 0.08);
+
+  /* tiers */
+  --tier-1: #1F3D2E;
+  --tier-2: #B47216;
+  --tier-3: #6B7280;
+
+  /* typography */
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', monospace;
+
+  /* radii / shadow */
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+  --shadow-soft: 0 1px 2px rgba(15, 20, 25, 0.04), 0 0 0 1px var(--border);
+  --shadow-pop: 0 8px 32px -8px rgba(15, 20, 25, 0.16), 0 0 0 1px var(--border);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+/* ─────────────────────────────────────────────────────────────────────── */
+/* DIRECTION C — "GRID" (Swiss-brutalist · thick borders · signal orange)  */
+/* ─────────────────────────────────────────────────────────────────────── */
+
+.grid {
+  /* surfaces */
+  --bg: #F1EEE5;             /* warm paper */
+  --bg-elev: #FFFFFF;
+  --bg-raised: #FFFFFF;
+  --bg-hover: #E8E5DB;
+  --bg-sub: #E8E5DB;
+  --bg-ink: #0A0A0A;          /* ink panels — inverse */
+
+  /* borders — THICK and BLACK */
+  --border: #0A0A0A;
+  --border-soft: #0A0A0A;
+  --border-w: 1.5px;
+  --border-w-thick: 2.5px;
+
+  /* text */
+  --text: #0A0A0A;
+  --text-2: #3A3A38;
+  --text-3: #757470;
+  --text-4: #A8A6A0;
+  --text-inverse: #FAFAFA;
+
+  /* brand — single signal */
+  --signal: #FF5500;
+  --signal-2: #FF7A33;
+  --signal-soft: #FFEEE2;
+  --signal-ink: #FF5500;
+
+  /* semantic — flat, named, monochromatic where possible */
+  --ok: #1A6E3A;
+  --ok-soft: #DDF0E0;
+  --warn: #A56A00;
+  --warn-soft: #FFEBC4;
+  --danger: #C8261D;
+  --danger-soft: #FFDFD9;
+  --info: #1748A5;
+  --info-soft: #DBE5FB;
+  --violet: #5A2B8C;
+  --violet-soft: #EADBFB;
+
+  /* tiers (use letters not dots — Grid is type-driven) */
+  --tier-1: #FF5500;
+  --tier-2: #0A0A0A;
+  --tier-3: #757470;
+
+  /* typography */
+  --sans: 'Geist', 'Helvetica Neue', system-ui, sans-serif;
+  --mono: 'Geist Mono', 'JetBrains Mono', monospace;
+  --display: 'Geist', system-ui, sans-serif;  /* heavy weight for display */
+
+  /* radii / shadow — NONE, sharp corners only */
+  --r-sm: 0px;
+  --r: 0px;
+  --r-lg: 0px;
+  --r-xl: 0px;
+  --shadow-soft: none;
+  --shadow-pop: 4px 4px 0 var(--border);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+.artboard-host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* For mobile artboards: phone bezel-ish */
+.mobile-frame {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  padding: 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 0 4px #1c1c1c;
+}
+
+/* ─────────────────────────────────────────────────────────────────────── */
+/* DIRECTION D — "SOFT POP" (warm cream · rounded · coral · friendly)      */
+/* ─────────────────────────────────────────────────────────────────────── */
+
+.softpop {
+  --bg: #FBF4ED;
+  --bg-elev: #FFFFFF;
+  --bg-raised: #FFFFFF;
+  --bg-hover: #F6EEE3;
+  --bg-sub: #F2EAE0;
+  --bg-warm: #FFE9D6;
+
+  --border: #ECE2D2;
+  --border-strong: #DCCFB8;
+  --border-soft: #F4ECDF;
+
+  --text: #1F1620;
+  --text-2: #5A4D54;
+  --text-3: #8E8189;
+  --text-4: #B8AEB3;
+
+  --coral: #F25668;
+  --coral-2: #FF7A88;
+  --coral-soft: rgba(242, 86, 104, 0.10);
+  --coral-strong: rgba(242, 86, 104, 0.28);
+  --sage: #5C9A6F;
+  --sage-soft: rgba(92, 154, 111, 0.12);
+  --plum: #8B5CF6;
+  --plum-soft: rgba(139, 92, 246, 0.10);
+
+  --ok: #4F8E5F;
+  --ok-soft: rgba(79, 142, 95, 0.10);
+  --warn: #D88C32;
+  --warn-soft: rgba(216, 140, 50, 0.12);
+  --danger: #E25555;
+  --danger-soft: rgba(226, 85, 85, 0.10);
+  --info: #5A7CB8;
+  --info-soft: rgba(90, 124, 184, 0.10);
+
+  --tier-1: #F25668;
+  --tier-2: #D88C32;
+  --tier-3: #8E8189;
+
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', monospace;
+
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --shadow-soft: 0 1px 2px rgba(31, 22, 32, 0.04), 0 8px 24px -12px rgba(31, 22, 32, 0.08);
+  --shadow-pop: 0 24px 60px -24px rgba(31, 22, 32, 0.20);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+</style>
+
+<template id="__bundler_thumbnail" data-bg-color="#0D0F13">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0D0F13"/>
+    <text x="600" y="400" font-family="serif" font-style="italic" font-size="160" fill="#C77B4A" text-anchor="middle" dominant-baseline="middle">A</text>
+    <text x="600" y="540" font-family="monospace" font-size="28" fill="#756E62" text-anchor="middle" letter-spacing="8">ATELIER · HANDOFF</text>
+  </svg>
+</template>
+
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #0D0F13;
+    color: #F4F1EA;
+    font-family: 'Geist', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  /* Apply Atelier tokens to entire page */
+  body { font-family: 'Geist', system-ui, sans-serif; }
+  .handoff {
+    --bg: #0D0F13;
+    --bg-elev: #15181E;
+    --bg-raised: #1C2029;
+    --border: #232833;
+    --border-soft: #1B1F26;
+    --text: #F4F1EA;
+    --text-2: #B6AFA1;
+    --text-3: #756E62;
+    --text-4: #4B463D;
+    --copper: #C77B4A;
+    --copper-2: #D9905E;
+    --copper-soft: rgba(199, 123, 74, 0.12);
+    --copper-strong: rgba(199, 123, 74, 0.32);
+    --ok: #7CAE7A;
+    --warn: #D9A24A;
+    --danger: #C76B6B;
+    --info: #6B95C2;
+    --violet: #A37BC2;
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .doc {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 56px 120px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+  h1.cover {
+    font-family: var(--serif);
+    font-size: 88px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 16px 0 0;
+    font-weight: 400;
+  }
+  h1.cover em {
+    color: var(--copper);
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--text-2);
+    margin: 22px 0 0;
+    max-width: 640px;
+    line-height: 1.4;
+  }
+  .toc {
+    margin-top: 56px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 32px;
+  }
+  .toc a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 6px 0;
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .toc a:hover { color: var(--copper); }
+  .toc a .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .toc a .dots {
+    flex: 1;
+    border-bottom: 1px dashed var(--text-4);
+    margin: 0 10px 4px;
+  }
+
+  section {
+    margin-top: 96px;
+    scroll-margin-top: 40px;
+  }
+  section .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--copper);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  section h2 {
+    font-family: var(--serif);
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin: 12px 0 0;
+    font-weight: 400;
+  }
+  section h2 em { color: var(--copper); }
+  section > p.intro {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text-2);
+    margin: 18px 0 0;
+    max-width: 720px;
+    line-height: 1.5;
+  }
+  section h3 {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 40px 0 14px;
+    color: var(--text);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  p { line-height: 1.6; color: var(--text-2); font-size: 14.5px; }
+  p strong { color: var(--text); font-weight: 600; }
+
+  /* Code blocks */
+  pre.code {
+    background: #0A0C10;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #DCD5C8;
+  }
+  pre.code .tok-key { color: var(--copper); }
+  pre.code .tok-val { color: #B6E0B0; }
+  pre.code .tok-com { color: var(--text-3); font-style: italic; }
+  pre.code .tok-str { color: #E0C589; }
+  code.inline {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  /* Token table */
+  table.tokens {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  table.tokens th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+  table.tokens td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+  }
+  table.tokens tr:hover td { background: rgba(255,255,255,0.015); }
+  table.tokens td.token-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--copper);
+    white-space: nowrap;
+  }
+  table.tokens td.token-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  table.tokens td.token-use {
+    color: var(--text-3);
+    font-size: 12.5px;
+  }
+  table.tokens td.swatch-cell {
+    width: 56px;
+  }
+  .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  /* Color cards grid */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .color-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .color-card .swatch-lg {
+    width: 100%;
+    height: 76px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .color-card .name {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .color-card .hex {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+  .color-card .use {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* Type specimens */
+  .type-spec {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 10px 0;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 24px;
+    align-items: center;
+  }
+  .type-spec .meta {
+    border-left: 1px solid var(--border-soft);
+    padding-left: 24px;
+  }
+  .type-spec .meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 11.5px;
+  }
+  .type-spec .meta-row .k { color: var(--text-3); }
+  .type-spec .meta-row .v { color: var(--text); font-family: var(--mono); }
+
+  /* Spacing visual */
+  .spacing-row {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 13px;
+  }
+  .spacing-row .name { font-family: var(--mono); color: var(--copper); }
+  .spacing-row .px { font-family: var(--mono); color: var(--text-2); }
+  .spacing-row .visual {
+    height: 14px;
+    background: var(--copper);
+    border-radius: 2px;
+  }
+
+  /* Component preview */
+  .preview {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 14px 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .preview.dark-bg {
+    background: var(--bg);
+  }
+  .preview .label {
+    width: 100%;
+    font-size: 10.5px;
+    color: var(--text-3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* Demo Btn / Pill */
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--sans);
+    border: 1px solid transparent;
+  }
+  .demo-btn.primary { background: var(--copper); color: #fff; }
+  .demo-btn.default { background: var(--bg-raised); color: var(--text); border-color: var(--border); }
+  .demo-btn.ghost { background: transparent; color: var(--text-2); }
+  .demo-btn.copper { background: var(--copper-soft); color: var(--copper); }
+  .demo-btn.danger { background: rgba(199,107,107,0.14); color: var(--danger); }
+  .demo-btn.sm { height: 28px; padding: 0 10px; font-size: 12px; }
+  .demo-btn.lg { height: 40px; padding: 0 18px; font-size: 14px; }
+
+  .demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+  }
+  .pill-neutral { background: var(--bg-raised); color: var(--text-2); border-color: var(--border); }
+  .pill-ok { background: rgba(124, 174, 122, 0.14); color: var(--ok); }
+  .pill-warn { background: rgba(217, 162, 74, 0.14); color: var(--warn); }
+  .pill-danger { background: rgba(199, 107, 107, 0.14); color: var(--danger); }
+  .pill-info { background: rgba(107, 149, 194, 0.14); color: var(--info); }
+  .pill-copper { background: var(--copper-soft); color: var(--copper); }
+  .pill-violet { background: rgba(163, 123, 194, 0.14); color: var(--violet); }
+
+  /* Inputs preview */
+  .demo-input {
+    width: 100%; max-width: 360px;
+    padding: 10px 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--sans);
+    outline: none;
+    box-sizing: border-box;
+  }
+  .demo-input:focus { border-color: var(--copper); box-shadow: 0 0 0 3px var(--copper-soft); }
+
+  /* Callout */
+  .callout {
+    background: linear-gradient(160deg, var(--copper-soft), transparent 70%);
+    border: 1px solid var(--copper-strong);
+    border-left: 3px solid var(--copper);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .callout .label {
+    display: block;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .footer {
+    margin-top: 100px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-soft);
+    align-items: flex-start;
+  }
+  .principle .n {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--copper);
+    line-height: 1;
+  }
+  .principle h4 {
+    margin: 0 0 6px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .principle p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Layout grid visual */
+  .layout-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 14px 0;
+  }
+  .layout-card .layout-vis {
+    display: grid;
+    height: 180px;
+    gap: 8px;
+    background: #0A0C10;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .layout-card .block {
+    background: var(--bg-raised);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .layout-card .block.copper {
+    background: var(--copper-soft);
+    border-color: var(--copper-strong);
+    color: var(--copper);
+  }
+  .layout-card .meta {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--text-3);
+  }
+  .layout-card .meta strong { color: var(--text); }
+</style>
+</head>
+<body class="handoff">
+<div class="doc">
+
+  <!-- Cover -->
+  <div class="eyebrow">Hairmod Team · v2 · Atelier</div>
+  <h1 class="cover">Developer <em>handoff</em>.</h1>
+  <p class="cover-sub">
+    Design tokens, components και layout patterns για την υλοποίηση της κατεύθυνσης Atelier. Όλα τα custom property names είναι 1:1 με το <code class="inline">styles.css</code>.
+  </p>
+
+  <nav class="toc">
+    <a href="#principles"><span class="num">01</span><span>Σχεδιαστικές αρχές</span></a>
+    <a href="#colors"><span class="num">02</span><span>Χρώματα · Tokens</span></a>
+    <a href="#typography"><span class="num">03</span><span>Τυπογραφία</span></a>
+    <a href="#spacing"><span class="num">04</span><span>Spacing · Radii · Shadows</span></a>
+    <a href="#components"><span class="num">05</span><span>Components</span></a>
+    <a href="#layouts"><span class="num">06</span><span>Layout patterns</span></a>
+    <a href="#icons"><span class="num">07</span><span>Εικονίδια</span></a>
+    <a href="#a11y"><span class="num">08</span><span>Accessibility</span></a>
+    <a href="#impl"><span class="num">09</span><span>Σημειώσεις υλοποίησης</span></a>
+    <a href="#assets"><span class="num">10</span><span>Πηγαίος κώδικας</span></a>
+  </nav>
+
+  <!-- 01 Principles -->
+  <section id="principles">
+    <div class="sec-num">01 · Φιλοσοφία</div>
+    <h2>Σχεδιαστικές <em>αρχές</em></h2>
+    <p class="intro">
+      Πέντε κατευθυντήριες αρχές που πρέπει να ακολουθούνται σε κάθε νέα οθόνη ή component. Όταν αμφιβάλλεις, επέστρεψε εδώ.
+    </p>
+
+    <div class="principle">
+      <div class="n">i</div>
+      <div>
+        <h4>Editorial typography · Ο τίτλος είναι statement</h4>
+        <p>Κάθε σελίδα ξεκινάει με Instrument Serif σε μεγάλο μέγεθος, με italic-copper accent στην κεντρική λέξη. Αυτό δίνει χαρακτήρα και διαφοροποιεί το app από γενικά B2B SaaS interfaces.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="n">ii</div>
+      <div>
+        <h4>Warm neutrals · Όχι το κρύο μπλε των AI tools</h4>
+        <p>Backgrounds με χαμηλό κορεσμό και warm hue (oklch ~ 0.13 0.012 60). Καθαρό μαύρο και καθαρό λευκό αποφεύγονται — όλα έχουν υπόστρωμα χαλκού.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="n">iii</div>
+      <div>
+        <h4>Αναπνοή · Λιγότερη πληροφορία ανά οθόνη</h4>
+        <p>Default spacing scale ξεκινά από 14px gap. Padding 18–24px σε containers. Tables έχουν 14px vertical padding ανά row, όχι 8.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="n">iv</div>
+      <div>
+        <h4>Tabular numerals παντού στους αριθμούς</h4>
+        <p>Geist Mono με <code class="inline">font-variant-numeric: tabular-nums</code> για €, ποσότητες, IDs, ποσοστά. Χρησιμοποίησε την κλάση <code class="inline">.mono</code>.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="n">v</div>
+      <div>
+        <h4>Σιωπή · Όχι emoji, όχι decorative SVG</h4>
+        <p>Όλα τα εικονίδια από Lucide. Όχι gradient backgrounds (εκτός του πρωτεύοντος copper). Όχι texture/noise overlays. Το βάρος έρχεται από type, όχι από visual flourish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Colors -->
+  <section id="colors">
+    <div class="sec-num">02 · Tokens</div>
+    <h2>Χρωματικά <em>tokens</em></h2>
+    <p class="intro">
+      Όλα τα χρώματα ως CSS custom properties στο <code class="inline">.atelier</code> scope. Μη χρησιμοποιείς ποτέ hex απευθείας — μόνο tokens.
+    </p>
+
+    <h3>Brand · Copper scale</h3>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="swatch-lg" style="background: #C77B4A;"></div>
+        <div class="name">--copper</div>
+        <div class="hex">#C77B4A</div>
+        <div class="use">Primary brand. CTA buttons, links, accents, focus states.</div>
+      </div>
+      <div class="color-card">
+        <div class="swatch-lg" style="background: #D9905E;"></div>
+        <div class="name">--copper-2</div>
+        <div class="hex">#D9905E</div>
+        <div class="use">Δεύτερος τόνος για gradients (avatar, FAB).</div>
+      </div>
+      <div class="color-card">
+        <div class="swatch-lg" style="background: rgba(199, 123, 74, 0.12); border: 1px solid #232833;"></div>
+        <div class="name">--copper-soft</div>
+        <div class="hex">12% alpha</div>
+        <div class="use">Background για pills, soft buttons, hover states.</div>
+      </div>
+      <div class="color-card">
+        <div class="swatch-lg" style="background: rgba(199, 123, 74, 0.32); border: 1px solid #232833;"></div>
+        <div class="name">--copper-strong</div>
+        <div class="hex">32% alpha</div>
+        <div class="use">Borders, glow effects, focus rings.</div>
+      </div>
+    </div>
+
+    <h3>Surfaces · Backgrounds & borders</h3>
+    <table class="tokens">
+      <thead><tr><th></th><th>Token</th><th>Value</th><th>Χρήση</th></tr></thead>
+      <tbody>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#0D0F13"></div></td><td class="token-name">--bg</td><td class="token-val">#0D0F13</td><td class="token-use">Page background</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#15181E"></div></td><td class="token-name">--bg-elev</td><td class="token-val">#15181E</td><td class="token-use">Cards, sidebars, modals</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#1C2029"></div></td><td class="token-name">--bg-raised</td><td class="token-val">#1C2029</td><td class="token-use">Nested cards, table rows, inputs</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#232831"></div></td><td class="token-name">--bg-hover</td><td class="token-val">#232831</td><td class="token-use">Hover states</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#232833"></div></td><td class="token-name">--border</td><td class="token-val">#232833</td><td class="token-use">Primary borders, dividers</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#303744"></div></td><td class="token-name">--border-strong</td><td class="token-val">#303744</td><td class="token-use">Form borders, checkbox outlines</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#1B1F26"></div></td><td class="token-name">--border-soft</td><td class="token-val">#1B1F26</td><td class="token-use">Internal dividers, subtle separators</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Text scale</h3>
+    <table class="tokens">
+      <thead><tr><th></th><th>Token</th><th>Value</th><th>Χρήση</th></tr></thead>
+      <tbody>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#F4F1EA"></div></td><td class="token-name">--text</td><td class="token-val">#F4F1EA</td><td class="token-use">Primary text, headings, key data</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#B6AFA1"></div></td><td class="token-name">--text-2</td><td class="token-val">#B6AFA1</td><td class="token-use">Secondary text, descriptions, body</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#756E62"></div></td><td class="token-name">--text-3</td><td class="token-val">#756E62</td><td class="token-use">Labels, captions, metadata, placeholder</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#4B463D"></div></td><td class="token-name">--text-4</td><td class="token-val">#4B463D</td><td class="token-use">Disabled, dividers in text context</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Semantic colors</h3>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="swatch-lg" style="background: #7CAE7A;"></div>
+        <div class="name">--ok</div>
+        <div class="hex">#7CAE7A</div>
+        <div class="use">Επιτυχία, πληρωμή OK, εντός στόχου.</div>
+      </div>
+      <div class="color-card">
+        <div class="swatch-lg" style="background: #D9A24A;"></div>
+        <div class="name">--warn</div>
+        <div class="hex">#D9A24A</div>
+        <div class="use">Προειδοποίηση, soft alerts.</div>
+      </div>
+      <div class="color-card">
+        <div class="swatch-lg" style="background: #C76B6B;"></div>
+        <div class="name">--danger</div>
+        <div class="hex">#C76B6B</div>
+        <div class="use">Ληξιπρόθεσμα, σφάλματα, urgent.</div>
+      </div>
+      <div class="color-card">
+        <div class="swatch-lg" style="background: #6B95C2;"></div>
+        <div class="name">--info</div>
+        <div class="hex">#6B95C2</div>
+        <div class="use">Πληροφορίες, mentions, follow-up.</div>
+      </div>
+    </div>
+
+    <h3>Tier classification</h3>
+    <p>Pelates κατατάσσονται σε 3 tiers. Χρώμα tier χρησιμοποιείται σε avatars, dots, και borders.</p>
+    <table class="tokens">
+      <thead><tr><th></th><th>Token</th><th>Value</th><th>Νοηματικό</th></tr></thead>
+      <tbody>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#C77B4A"></div></td><td class="token-name">--tier-1</td><td class="token-val">copper</td><td class="token-use">Top clients · weekly visit</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#D9A24A"></div></td><td class="token-name">--tier-2</td><td class="token-val">warn</td><td class="token-use">Mid · bi-weekly visit</td></tr>
+        <tr><td class="swatch-cell"><div class="swatch" style="background:#6B7480"></div></td><td class="token-name">--tier-3</td><td class="token-val">neutral</td><td class="token-use">Cold / new · monthly</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 03 Typography -->
+  <section id="typography">
+    <div class="sec-num">03 · Type</div>
+    <h2>Τυπογραφικό <em>σύστημα</em></h2>
+    <p class="intro">
+      Τρεις οικογένειες: Instrument Serif για display/personality, Geist Sans για UI, Geist Mono για αριθμούς και κωδικούς. Geist φορτώνεται με βάρη 300/400/500/600/700/800.
+    </p>
+
+    <h3>Display · Instrument Serif</h3>
+    <div class="type-spec">
+      <div style="font-family: var(--serif); font-size: 56px; line-height: 1.05; letter-spacing: -0.02em;">
+        Καλημέρα, <em style="color: var(--copper);">Σταύρο</em>.
+      </div>
+      <div class="meta">
+        <div class="meta-row"><span class="k">Family</span><span class="v">Instrument Serif</span></div>
+        <div class="meta-row"><span class="k">Size</span><span class="v">36–88 px</span></div>
+        <div class="meta-row"><span class="k">Weight</span><span class="v">400 (italic 400)</span></div>
+        <div class="meta-row"><span class="k">Tracking</span><span class="v">-0.02em → -0.03em</span></div>
+        <div class="meta-row"><span class="k">Leading</span><span class="v">1.0–1.15</span></div>
+      </div>
+    </div>
+    <p>Χρήση: page titles, hero numbers, καρτέλα ονόματα πελατών, slide titles. Πάντα με μία λέξη σε <code class="inline">&lt;em&gt;</code> + copper για έμφαση.</p>
+
+    <h3>UI · Geist Sans</h3>
+    <div class="type-spec">
+      <div>
+        <div style="font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Studio Aura · Tier 1 · Καλαμαριά</div>
+        <div style="font-size: 14px; color: var(--text-2); margin-top: 8px;">Παραγγελία #142 · 4 προϊόντα · καταχωρήθηκε σήμερα 10:24.</div>
+        <div style="font-size: 12px; color: var(--text-3); margin-top: 6px; letter-spacing: 0.05em; text-transform: uppercase;">Metadata · 12 character labels</div>
+      </div>
+      <div class="meta">
+        <div class="meta-row"><span class="k">Family</span><span class="v">Geist Sans</span></div>
+        <div class="meta-row"><span class="k">Weights</span><span class="v">400/500/600/700</span></div>
+        <div class="meta-row"><span class="k">Body</span><span class="v">13–14 px</span></div>
+        <div class="meta-row"><span class="k">UI labels</span><span class="v">10.5–12 px</span></div>
+        <div class="meta-row"><span class="k">Headings</span><span class="v">16–28 px / 600</span></div>
+      </div>
+    </div>
+
+    <h3>Numeric · Geist Mono</h3>
+    <div class="type-spec">
+      <div style="font-family: var(--mono); font-size: 28px; font-weight: 500; letter-spacing: -0.02em;">
+        €1,240.00 <span style="color: var(--text-3); font-size: 18px;">· 17d</span>
+      </div>
+      <div class="meta">
+        <div class="meta-row"><span class="k">Family</span><span class="v">Geist Mono</span></div>
+        <div class="meta-row"><span class="k">Tabular</span><span class="v">always</span></div>
+        <div class="meta-row"><span class="k">Χρήση</span><span class="v">€ · % · IDs · dates</span></div>
+      </div>
+    </div>
+    <pre class="code"><span class="tok-com">/* Use .mono utility class or font-family directly */</span>
+&lt;span class="mono"&gt;€1,240.00&lt;/span&gt;</pre>
+
+    <h3>Type scale</h3>
+    <table class="tokens">
+      <thead><tr><th>Όνομα</th><th>Size</th><th>Weight</th><th>Family</th><th>Χρήση</th></tr></thead>
+      <tbody>
+        <tr><td class="token-name">display-hero</td><td class="token-val">56 / 1.05</td><td class="token-val">400 italic accent</td><td class="token-val">serif</td><td class="token-use">Page hero greeting</td></tr>
+        <tr><td class="token-name">display-page</td><td class="token-val">44 / 1.0</td><td class="token-val">400</td><td class="token-val">serif</td><td class="token-use">Section header</td></tr>
+        <tr><td class="token-name">display-card</td><td class="token-val">22–28 / 1.1</td><td class="token-val">400</td><td class="token-val">serif</td><td class="token-use">Card titles, client names</td></tr>
+        <tr><td class="token-name">heading-ui</td><td class="token-val">16 / 1.3</td><td class="token-val">600</td><td class="token-val">sans</td><td class="token-use">Component titles, tabs</td></tr>
+        <tr><td class="token-name">body</td><td class="token-val">13.5 / 1.5</td><td class="token-val">400</td><td class="token-val">sans</td><td class="token-use">Standard text</td></tr>
+        <tr><td class="token-name">body-sm</td><td class="token-val">12 / 1.4</td><td class="token-val">400</td><td class="token-val">sans</td><td class="token-use">Secondary text, meta</td></tr>
+        <tr><td class="token-name">label</td><td class="token-val">10.5 / 1</td><td class="token-val">600</td><td class="token-val">sans</td><td class="token-use">Uppercase labels, .15em tracking</td></tr>
+        <tr><td class="token-name">caption</td><td class="token-val">11 / 1.4</td><td class="token-val">400</td><td class="token-val">sans</td><td class="token-use">Captions, hints</td></tr>
+        <tr><td class="token-name">numeric</td><td class="token-val">12–28</td><td class="token-val">500–600</td><td class="token-val">mono</td><td class="token-use">All numbers, IDs, dates</td></tr>
+        <tr><td class="token-name">italic-quote</td><td class="token-val">14–17</td><td class="token-val">400 italic</td><td class="token-val">serif</td><td class="token-use">Notes, σημειώσεις, quotes</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="label">Notation convention</span>
+      Όταν εμφανίζεις σημείωση πελάτη ή voice note μεταγραφή, χρησιμοποίησε <code class="inline">font-family: var(--serif); font-style: italic;</code> με εισαγωγικά. Αυτό ξεχωρίζει "λεγόμενα" από "δεδομένα συστήματος".
+    </div>
+  </section>
+
+  <!-- 04 Spacing -->
+  <section id="spacing">
+    <div class="sec-num">04 · Layout primitives</div>
+    <h2>Spacing, <em>radii</em>, shadows</h2>
+    <p class="intro">
+      Atelier χρησιμοποιεί 4px base scale. Spacing είναι generous σε σχέση με Linear/Notion clones — αυτό συμβάλλει στο "premium" feel.
+    </p>
+
+    <h3>Spacing scale (4px base)</h3>
+    <div>
+      <div class="spacing-row"><span class="name">space-1</span><span class="px">4 px</span><div class="visual" style="width: 4px"></div></div>
+      <div class="spacing-row"><span class="name">space-2</span><span class="px">8 px</span><div class="visual" style="width: 8px"></div></div>
+      <div class="spacing-row"><span class="name">space-3</span><span class="px">12 px</span><div class="visual" style="width: 12px"></div></div>
+      <div class="spacing-row"><span class="name">space-4</span><span class="px">14 px</span><div class="visual" style="width: 14px"></div></div>
+      <div class="spacing-row"><span class="name">space-5</span><span class="px">18 px</span><div class="visual" style="width: 18px"></div></div>
+      <div class="spacing-row"><span class="name">space-6</span><span class="px">24 px</span><div class="visual" style="width: 24px"></div></div>
+      <div class="spacing-row"><span class="name">space-7</span><span class="px">32 px</span><div class="visual" style="width: 32px"></div></div>
+      <div class="spacing-row"><span class="name">space-8</span><span class="px">40 px</span><div class="visual" style="width: 40px"></div></div>
+      <div class="spacing-row"><span class="name">space-10</span><span class="px">56 px</span><div class="visual" style="width: 56px"></div></div>
+    </div>
+
+    <h3>Radii</h3>
+    <table class="tokens">
+      <thead><tr><th></th><th>Token</th><th>Value</th><th>Χρήση</th></tr></thead>
+      <tbody>
+        <tr><td class="swatch-cell"><div style="width: 36px; height: 36px; background: var(--copper); border-radius: 6px;"></div></td><td class="token-name">--r-sm</td><td class="token-val">6 px</td><td class="token-use">Small chips, inputs inside cards, icon buttons</td></tr>
+        <tr><td class="swatch-cell"><div style="width: 36px; height: 36px; background: var(--copper); border-radius: 10px;"></div></td><td class="token-name">--r</td><td class="token-val">10 px</td><td class="token-use">Buttons, inputs, dropdowns</td></tr>
+        <tr><td class="swatch-cell"><div style="width: 36px; height: 36px; background: var(--copper); border-radius: 14px;"></div></td><td class="token-name">--r-lg</td><td class="token-val">14 px</td><td class="token-use">Cards, panels, modals</td></tr>
+        <tr><td class="swatch-cell"><div style="width: 36px; height: 36px; background: var(--copper); border-radius: 20px;"></div></td><td class="token-name">--r-xl</td><td class="token-val">20 px</td><td class="token-use">Hero cards, large containers</td></tr>
+        <tr><td class="swatch-cell"><div style="width: 36px; height: 36px; background: var(--copper); border-radius: 999px;"></div></td><td class="token-name">999px</td><td class="token-val">pill</td><td class="token-use">Pills, badges, avatars</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Shadows</h3>
+    <pre class="code"><span class="tok-key">--shadow-soft</span>: 0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 24px -8px rgba(0,0,0,0.4);
+<span class="tok-key">--shadow-pop</span>:  0 20px 50px -20px rgba(0,0,0,0.6), 0 0 0 1px var(--border);</pre>
+    <p>Σκιές χρησιμοποιούνται με φειδώ — μόνο για modals, command palette overlay, και floating elements. Cards εσωτερικά της σελίδας <strong>δεν</strong> έχουν σκιές, μόνο 1px border.</p>
+  </section>
+
+  <!-- 05 Components -->
+  <section id="components">
+    <div class="sec-num">05 · Components</div>
+    <h2><em>Components</em> library</h2>
+    <p class="intro">
+      Atomic building blocks. Όλα React functional components. Source στο <code class="inline">redesign/atelier-shell.jsx</code>.
+    </p>
+
+    <h3>Button · ate.Btn</h3>
+    <div class="preview">
+      <span class="label">Tones</span>
+      <button class="demo-btn primary">Καταχώριση</button>
+      <button class="demo-btn default">Φίλτρα</button>
+      <button class="demo-btn copper">Υπενθύμιση</button>
+      <button class="demo-btn ghost">Cancel</button>
+      <button class="demo-btn danger">Διαγραφή</button>
+    </div>
+    <div class="preview">
+      <span class="label">Sizes</span>
+      <button class="demo-btn primary sm">Small (28h)</button>
+      <button class="demo-btn primary">Medium (34h)</button>
+      <button class="demo-btn primary lg">Large (40h)</button>
+    </div>
+    <pre class="code"><span class="tok-key">&lt;ate.Btn</span> <span class="tok-val">icon</span>=<span class="tok-str">"plus"</span> <span class="tok-val">tone</span>=<span class="tok-str">"primary"</span> <span class="tok-val">size</span>=<span class="tok-str">"md"</span> <span class="tok-val">onClick</span>={fn}<span class="tok-key">&gt;</span>
+  Νέα παραγγελία
+<span class="tok-key">&lt;/ate.Btn&gt;</span>
+
+<span class="tok-com">// Props: children, icon?, tone (default|primary|copper|ghost|danger),</span>
+<span class="tok-com">//        size (sm|md|lg), onClick?, style?</span></pre>
+
+    <h3>Pill / Badge · ate.Pill</h3>
+    <div class="preview">
+      <span class="label">Status pills</span>
+      <span class="demo-pill pill-neutral">Tier 3</span>
+      <span class="demo-pill pill-ok">✓ Πληρωμένο</span>
+      <span class="demo-pill pill-warn">Pending</span>
+      <span class="demo-pill pill-danger">! Ληξιπρόθεσμο</span>
+      <span class="demo-pill pill-info">Mention</span>
+      <span class="demo-pill pill-copper">Tier 1</span>
+      <span class="demo-pill pill-violet">Order</span>
+    </div>
+    <pre class="code"><span class="tok-key">&lt;ate.Pill</span> <span class="tok-val">tone</span>=<span class="tok-str">"danger"</span> <span class="tok-val">icon</span>=<span class="tok-str">"alertCircle"</span><span class="tok-key">&gt;</span>
+  Ληξιπρόθεσμο
+<span class="tok-key">&lt;/ate.Pill&gt;</span>
+
+<span class="tok-com">// Tones: neutral, ok, warn, danger, info, copper, violet</span></pre>
+
+    <h3>Icon button · ate.iconBtn()</h3>
+    <p>Helper που επιστρέφει inline-style object. Χρησιμοποιείται σε raw <code class="inline">&lt;button&gt;</code> για ομοιόμορφο 30×30 square button.</p>
+    <pre class="code"><span class="tok-key">&lt;button</span> <span class="tok-val">style</span>={ate.iconBtn()} <span class="tok-val">title</span>=<span class="tok-str">"Κλήση"</span><span class="tok-key">&gt;</span>
+  <span class="tok-key">&lt;Icon</span> <span class="tok-val">name</span>=<span class="tok-str">"phone"</span> <span class="tok-val">size</span>={14} <span class="tok-key">/&gt;</span>
+<span class="tok-key">&lt;/button&gt;</span></pre>
+
+    <h3>Form inputs</h3>
+    <div class="preview" style="flex-direction: column; align-items: stretch;">
+      <input class="demo-input" placeholder="Αναζήτηση πελάτη..." />
+      <input class="demo-input" type="email" value="user@example.com" />
+    </div>
+    <pre class="code"><span class="tok-com">/* Standard input pattern */</span>
+&lt;input style={{
+  width: <span class="tok-str">'100%'</span>, padding: <span class="tok-str">'10px 12px'</span>,
+  background: <span class="tok-str">'var(--bg-raised)'</span>,
+  border: <span class="tok-str">'1px solid var(--border)'</span>,
+  borderRadius: <span class="tok-str">'var(--r)'</span>,
+  color: <span class="tok-str">'var(--text)'</span>,
+  fontSize: 14, fontFamily: <span class="tok-str">'var(--sans)'</span>,
+  outline: <span class="tok-str">'none'</span>
+}} /&gt;
+
+<span class="tok-com">/* Focus state: border-color: var(--copper); box-shadow: 0 0 0 3px var(--copper-soft); */</span></pre>
+
+    <h3>Card patterns</h3>
+    <p>Cards πάντα ίδια δομή: <code class="inline">background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px;</code>.</p>
+    <pre class="code"><span class="tok-com">// Standard card</span>
+&lt;div style={{
+  background: <span class="tok-str">'var(--bg-elev)'</span>,
+  border: <span class="tok-str">'1px solid var(--border)'</span>,
+  borderRadius: <span class="tok-str">'var(--r-lg)'</span>,
+  padding: 18,
+}}&gt;...&lt;/div&gt;
+
+<span class="tok-com">// Featured card (with copper accent)</span>
+&lt;div style={{
+  background: <span class="tok-str">'linear-gradient(160deg, var(--copper-soft), transparent 70%)'</span>,
+  border: <span class="tok-str">'1px solid var(--copper-strong)'</span>,
+  borderRadius: <span class="tok-str">'var(--r-lg)'</span>,
+  padding: 18,
+}}&gt;...&lt;/div&gt;</pre>
+
+    <h3>Section label pattern</h3>
+    <p>Κάθε section ξεκινά με ένα uppercase label σε <code class="inline">--text-3</code>, 11px, 0.18em letter-spacing.</p>
+    <pre class="code">&lt;div style={{
+  fontSize: 11, color: <span class="tok-str">'var(--text-3)'</span>,
+  letterSpacing: <span class="tok-str">'0.18em'</span>, textTransform: <span class="tok-str">'uppercase'</span>,
+  fontWeight: 600,
+}}&gt;Section Label&lt;/div&gt;</pre>
+  </section>
+
+  <!-- 06 Layouts -->
+  <section id="layouts">
+    <div class="sec-num">06 · Patterns</div>
+    <h2>Layout <em>patterns</em></h2>
+    <p class="intro">
+      Όλες οι desktop οθόνες ακολουθούν 1 από 3 layouts. Αυτό είναι σκόπιμο — διατηρεί προβλεψιμότητα και επιτρέπει στον χρήστη να μαθαίνει το app γρήγορα.
+    </p>
+
+    <div class="layout-card">
+      <h4 style="margin: 0 0 12px; font-family: var(--sans); font-size: 15px; font-weight: 600;">A. Shell + content (default)</h4>
+      <div class="layout-vis" style="grid-template-columns: 220px 1fr;">
+        <div class="block">Sidebar 220</div>
+        <div style="display: grid; grid-template-rows: 56px 1fr; gap: 8px;">
+          <div class="block">Topbar 56</div>
+          <div class="block">Content (scrollable, max-width 1440)</div>
+        </div>
+      </div>
+      <div class="meta">
+        Πάντα παρόν σε desktop. <strong>Sidebar 220px</strong>, <strong>Topbar 56px</strong>, content scrollable με <strong>max-width 1440px</strong> και padding 28–40px.
+      </div>
+    </div>
+
+    <div class="layout-card">
+      <h4 style="margin: 0 0 12px; font-family: var(--sans); font-size: 15px; font-weight: 600;">B. Two-column (1fr + 360–380 sidebar)</h4>
+      <div class="layout-vis" style="grid-template-columns: 1fr 380px;">
+        <div class="block">Primary content</div>
+        <div class="block copper">Sticky right sidebar (KPIs, coach, contact)</div>
+      </div>
+      <div class="meta">
+        Χρήση σε Today, Καρτέλα Πελάτη, Νέα Παραγγελία. Δεξί sidebar είναι <strong>position: sticky</strong>, <strong>top: 24px</strong>.
+      </div>
+    </div>
+
+    <div class="layout-card">
+      <h4 style="margin: 0 0 12px; font-family: var(--sans); font-size: 15px; font-weight: 600;">C. List + detail (420 + 1fr, full-height)</h4>
+      <div class="layout-vis" style="grid-template-columns: 420px 1fr;">
+        <div class="block">List 420 (scrollable)</div>
+        <div class="block copper">Detail / Map (fills remaining)</div>
+      </div>
+      <div class="meta">
+        Inbox, Route full-screen. Και οι δύο στήλες είναι <strong>height: 100%</strong>, με δικά τους scroll containers.
+      </div>
+    </div>
+
+    <h3>Mobile</h3>
+    <p>Mobile screens 380×780 περίπου. Padding 14–20px, bottom-sheet patterns όπου χρειάζεται. Bottom nav 5-cell με floating central FAB (50×50 circle, copper gradient).</p>
+
+    <h3>Grid system</h3>
+    <pre class="code"><span class="tok-com">/* Common grids */</span>
+<span class="tok-key">2-col stat row:</span>      grid-template-columns: 1fr 1fr;          gap: 14px;
+<span class="tok-key">4-col KPI ribbon:</span>    grid-template-columns: repeat(4, 1fr);   gap: 14px;
+<span class="tok-key">5-col KPI strip:</span>     grid-template-columns: repeat(5, 1fr);   gap: 0; <span class="tok-com">// with dividers</span>
+<span class="tok-key">Kanban:</span>              grid-template-columns: repeat(4, 1fr);   gap: 14px;
+<span class="tok-key">Two-col app:</span>         grid-template-columns: 1fr 360px;        gap: 18px;
+<span class="tok-key">Three-col list:</span>      grid-template-columns: 24px 1fr auto;    gap: 14px;</pre>
+  </section>
+
+  <!-- 07 Icons -->
+  <section id="icons">
+    <div class="sec-num">07 · Iconography</div>
+    <h2><em>Εικονίδια</em></h2>
+    <p class="intro">
+      Όλα τα εικονίδια από <a style="color: var(--copper);" href="https://lucide.dev">Lucide</a> (MIT license). Inline SVG, stroke 1.6–2.2. Διαθέσιμα ως <code class="inline">&lt;Icon name="..." /&gt;</code>.
+    </p>
+
+    <h3>Πρότυπο μεγέθους</h3>
+    <table class="tokens">
+      <thead><tr><th>Size</th><th>Stroke</th><th>Context</th></tr></thead>
+      <tbody>
+        <tr><td class="token-name">10–11 px</td><td class="token-val">2.2</td><td class="token-use">Inside pills, very small badges</td></tr>
+        <tr><td class="token-name">12–13 px</td><td class="token-val">2.0</td><td class="token-use">Inline text icons, table actions</td></tr>
+        <tr><td class="token-name">14–16 px</td><td class="token-val">1.8</td><td class="token-use">Buttons, nav, default</td></tr>
+        <tr><td class="token-name">18–22 px</td><td class="token-val">1.6</td><td class="token-use">Hero icons, mobile FAB</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Use case map</h3>
+    <pre class="code">flame      <span class="tok-com">// Σήμερα / Today, urgency</span>
+inbox      <span class="tok-com">// Inbox, νέες παραγγελίες</span>
+package    <span class="tok-com">// Παραγγελίες, orders</span>
+users      <span class="tok-com">// Πελάτες, contacts</span>
+mapPin     <span class="tok-com">// Επισκέψεις, locations</span>
+navigation <span class="tok-com">// Διαδρομή, route, πλοήγηση</span>
+banknote   <span class="tok-com">// Εισπράξεις, payments</span>
+phone      <span class="tok-com">// Κλήσεις</span>
+messageCircle <span class="tok-com">// WhatsApp, chat</span>
+mic        <span class="tok-com">// Voice note</span>
+sparkles   <span class="tok-com">// AI / Coach hints</span>
+trendingUp <span class="tok-com">// Reports, αναφορές</span>
+graduation <span class="tok-com">// Ακαδημία</span>
+alertCircle    <span class="tok-com">// Ληξιπρόθεσμα, errors</span>
+alertTriangle  <span class="tok-com">// Shortage, warnings</span>
+check      <span class="tok-com">// Done, success</span></pre>
+  </section>
+
+  <!-- 08 Accessibility -->
+  <section id="a11y">
+    <div class="sec-num">08 · A11y</div>
+    <h2><em>Accessibility</em></h2>
+    <p class="intro">
+      Παρότι το app είναι internal tool, αυτές οι αρχές πρέπει να τηρούνται για ευχρηστία και ταχύτητα.
+    </p>
+
+    <h3>Contrast ratios</h3>
+    <table class="tokens">
+      <thead><tr><th>Combo</th><th>Ratio</th><th>AA Pass</th></tr></thead>
+      <tbody>
+        <tr><td>--text on --bg</td><td class="token-val">15.8 : 1</td><td style="color: var(--ok);">✓ AAA</td></tr>
+        <tr><td>--text-2 on --bg</td><td class="token-val">8.4 : 1</td><td style="color: var(--ok);">✓ AAA</td></tr>
+        <tr><td>--text-3 on --bg</td><td class="token-val">4.6 : 1</td><td style="color: var(--ok);">✓ AA</td></tr>
+        <tr><td>--copper on --bg-elev</td><td class="token-val">4.9 : 1</td><td style="color: var(--ok);">✓ AA</td></tr>
+        <tr><td>#fff on --copper</td><td class="token-val">3.6 : 1</td><td style="color: var(--warn);">✓ AA Large only</td></tr>
+      </tbody>
+    </table>
+    <p>Για copper button text, χρήση μόνο σε size ≥14px ή weight ≥600 (large-text rule).</p>
+
+    <h3>Keyboard navigation</h3>
+    <ul style="line-height: 1.7; color: var(--text-2); font-size: 14px;">
+      <li><code class="inline">⌘K / Ctrl+K</code> — Άνοιγμα command palette (global)</li>
+      <li><code class="inline">N P</code> — Νέα παραγγελία (από command palette)</li>
+      <li><code class="inline">G T</code> — Πήγαινε σε Σήμερα · <code class="inline">G O</code> Παραγγελίες · <code class="inline">G A</code> Ακαδημία</li>
+      <li><code class="inline">/</code> — Focus search bar</li>
+      <li><code class="inline">Esc</code> — Κλείσιμο modal/palette</li>
+      <li>Tab order πάντα left→right, top→bottom</li>
+      <li>Focus ring: <code class="inline">box-shadow: 0 0 0 3px var(--copper-soft)</code></li>
+    </ul>
+
+    <h3>Touch targets (mobile)</h3>
+    <p>Minimum 44×44px για όλα τα tappable elements. Icon buttons σε mobile = <strong>30×30 inner + 12px touch padding</strong>.</p>
+
+    <h3>Screen reader</h3>
+    <p>Όλα τα icon-only buttons πρέπει να έχουν <code class="inline">aria-label</code> ή <code class="inline">title</code>. Pills με icons πρέπει να μην εξαρτώνται μόνο από χρώμα — πάντα να συνοδεύονται από κείμενο.</p>
+  </section>
+
+  <!-- 09 Implementation -->
+  <section id="impl">
+    <div class="sec-num">09 · Implementation</div>
+    <h2>Σημειώσεις <em>υλοποίησης</em></h2>
+
+    <h3>Stack recommendations</h3>
+    <p>Το current prototype τρέχει σε React 18 + inline JSX μέσω Babel standalone (για design speed). Για production:</p>
+    <ul style="line-height: 1.7; color: var(--text-2); font-size: 14px;">
+      <li><strong>Frontend</strong>: Vite + React 18 + TypeScript ή Next.js 14 App Router</li>
+      <li><strong>Styling</strong>: Vanilla CSS με custom properties (όχι Tailwind — δεν ταιριάζει με την editorial αισθητική)</li>
+      <li><strong>State</strong>: React Context για theme/user + TanStack Query για server data</li>
+      <li><strong>Backend</strong>: Μπορεί να μείνει το PHP/SQLite (current) — μετατροπή σε REST API endpoints</li>
+      <li><strong>Hosting</strong>: Static frontend + PHP backend στον ίδιο server, ή deploy σε Vercel + PHP API αλλού</li>
+    </ul>
+
+    <h3>Font loading</h3>
+    <pre class="code"><span class="tok-com">/* In your &lt;head&gt; */</span>
+&lt;link rel=<span class="tok-str">"preconnect"</span> href=<span class="tok-str">"https://fonts.googleapis.com"</span>&gt;
+&lt;link rel=<span class="tok-str">"preconnect"</span> href=<span class="tok-str">"https://fonts.gstatic.com"</span> crossorigin&gt;
+&lt;link rel=<span class="tok-str">"stylesheet"</span> href=<span class="tok-str">"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"</span>&gt;</pre>
+
+    <h3>Root CSS setup</h3>
+    <pre class="code">html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: <span class="tok-str">'Geist'</span>, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: <span class="tok-str">'ss01'</span>, <span class="tok-str">'cv11'</span>;
+}
+.mono {
+  font-family: <span class="tok-str">'Geist Mono'</span>, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}</pre>
+
+    <h3>Responsive breakpoints</h3>
+    <table class="tokens">
+      <thead><tr><th>Name</th><th>Min width</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td class="token-name">mobile</td><td class="token-val">&lt; 768</td><td class="token-use">Stack everything, hide sidebar (hamburger menu), bottom nav</td></tr>
+        <tr><td class="token-name">tablet</td><td class="token-val">768–1024</td><td class="token-use">Hide right sidebar, content full-width</td></tr>
+        <tr><td class="token-name">desktop</td><td class="token-val">≥ 1024</td><td class="token-use">Full layout with sidebar + content + right rail</td></tr>
+        <tr><td class="token-name">wide</td><td class="token-val">≥ 1440</td><td class="token-use">Apply max-width: 1440px; margin: 0 auto on content</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="label">Σημαντικό</span>
+      Η Atelier είναι σχεδιασμένη <strong>dark-first</strong>. Light mode είναι separate variant — αν χρειαστεί, να γίνει με token swap στο <code class="inline">@media (prefers-color-scheme: light)</code> ή με <code class="inline">[data-theme="light"]</code> στο <code class="inline">.atelier</code>.
+    </div>
+  </section>
+
+  <!-- 10 Assets -->
+  <section id="assets">
+    <div class="sec-num">10 · Πηγές</div>
+    <h2>Πηγαίος <em>κώδικας</em> & assets</h2>
+
+    <h3>Φάκελος <code class="inline">redesign/</code></h3>
+    <pre class="code">redesign/
+├── styles.css                  <span class="tok-com">// Όλα τα tokens για κάθε direction (.atelier σκόπος)</span>
+├── icons.jsx                   <span class="tok-com">// Lucide icon paths + &lt;Icon&gt; component</span>
+├── data.jsx                    <span class="tok-com">// Mock data (TODAY_TASKS, ORDERS, CLIENT_AURA, etc.)</span>
+├── atelier-shell.jsx           <span class="tok-com">// Shell, Sidebar, Topbar, Btn, Pill, iconBtn</span>
+├── atelier-today.jsx           <span class="tok-com">// Today + TaskCard + RouteCard + WeekKPIs</span>
+├── atelier-screens.jsx         <span class="tok-com">// Orders Kanban, ClientCard, CommandPalette</span>
+├── atelier-mobile.jsx          <span class="tok-com">// Mobile shell + Today + Visit</span>
+├── atelier-extra1.jsx          <span class="tok-com">// ClientsList + Payments (aging buckets) + Sparkline</span>
+├── atelier-extra2.jsx          <span class="tok-com">// Reports + NewOrder + RouteFull + Inbox</span>
+├── atelier-extra3.jsx          <span class="tok-com">// Academy + Service + Users + Login</span>
+└── atelier-mobile-extra.jsx    <span class="tok-com">// MobileClient + MobileNewOrder + MobileRoute</span></pre>
+
+    <h3>HTML entry points</h3>
+    <table class="tokens">
+      <thead><tr><th>File</th><th>Περιεχόμενο</th></tr></thead>
+      <tbody>
+        <tr><td class="token-name">redesign/atelier.html</td><td class="token-use">Όλες οι 14 Atelier οθόνες σε design canvas</td></tr>
+        <tr><td class="token-name">redesign/index.html</td><td class="token-use">4-direction comparison (Atelier, Workstation, Grid, Soft Pop)</td></tr>
+        <tr><td class="token-name">redesign/index-print.html</td><td class="token-use">PDF-ready export</td></tr>
+        <tr><td class="token-name">redesign/handoff.html</td><td class="token-use">Αυτό το document</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Mock data structure</h3>
+    <pre class="code">TODAY_TASKS:     [{ id, type, priority, client, owner, amount?, daysOverdue?, ... }]
+ORDERS:          [{ id, seller, client, status, time, items, photo, note }]
+CLIENT_AURA:     { name, code, owner, city, tier, balance, ytd, timeline[], spinSuggestions[], ... }
+ROUTE_TODAY:     [{ time, client, city, tier, dist }]
+AGING_BUCKETS:   [{ range, amount, clients, color }]
+NOTIFICATIONS:   [{ id, type, text, time, unread }]
+CLIENTS_LIST:    [{ code, name, owner, city, tier, balance, ytd, status, last, score }]</pre>
+
+    <h3>License</h3>
+    <p>Όλα τα design assets © Hairmod. Lucide icons (MIT). Instrument Serif (OFL). Geist (OFL).</p>
+  </section>
+
+  <div class="footer">
+    <span>Hairmod Team · Atelier v2.0</span>
+    <span>Handoff · 26 / 05 / 26</span>
+  </div>
+</div>
+</body>
+</html>
