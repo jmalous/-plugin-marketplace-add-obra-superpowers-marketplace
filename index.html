@@ -1,0 +1,591 @@
+<title>ακόλουθοι — Στατιστικά followers Instagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#FBF7F9; --card:#FFFFFF; --card2:#F5EDF2;
+    --ink:#271C23; --ink2:#6E5C67; --ink3:#9C8894;
+    --line:#E8DCE3; --accent:#C42B6B; --accent-ink:#FFFFFF; --accent-soft:#F9E4EE;
+    --good:#1F7A5C; --good-soft:#E1F2EB;
+    --warn:#96660F; --warn-soft:#F7ECD4;
+    --bad:#B3383F;  --bad-soft:#F9E3E4;
+    --focus:#C42B6B;
+    --shadow:0 1px 2px rgba(39,28,35,.06),0 8px 24px -12px rgba(39,28,35,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1319; --card:#271B22; --card2:#31232C;
+      --ink:#F4E9F0; --ink2:#BCA5B3; --ink3:#8D7583;
+      --line:#3D2C36; --accent:#F0619E; --accent-ink:#2A0E1C; --accent-soft:#3E1F30;
+      --good:#5CC79E; --good-soft:#1E3A30;
+      --warn:#E0B25C; --warn-soft:#3D3120;
+      --bad:#EF8A90;  --bad-soft:#452226;
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -12px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1C1319; --card:#271B22; --card2:#31232C;
+    --ink:#F4E9F0; --ink2:#BCA5B3; --ink3:#8D7583;
+    --line:#3D2C36; --accent:#F0619E; --accent-ink:#2A0E1C; --accent-soft:#3E1F30;
+    --good:#5CC79E; --good-soft:#1E3A30;
+    --warn:#E0B25C; --warn-soft:#3D3120;
+    --bad:#EF8A90;  --bad-soft:#452226;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -12px rgba(0,0,0,.5);
+  }
+  :root[data-theme="light"]{
+    --bg:#FBF7F9; --card:#FFFFFF; --card2:#F5EDF2;
+    --ink:#271C23; --ink2:#6E5C67; --ink3:#9C8894;
+    --line:#E8DCE3; --accent:#C42B6B; --accent-ink:#FFFFFF; --accent-soft:#F9E4EE;
+    --good:#1F7A5C; --good-soft:#E1F2EB;
+    --warn:#96660F; --warn-soft:#F7ECD4;
+    --bad:#B3383F;  --bad-soft:#F9E3E4;
+    --shadow:0 1px 2px rgba(39,28,35,.06),0 8px 24px -12px rgba(39,28,35,.14);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:64px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  button{font:inherit;color:inherit}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 0 8px}
+  .wordmark{font-weight:900;font-size:26px;letter-spacing:-.03em}
+  .wordmark .dot{color:var(--accent)}
+  .tagline{color:var(--ink2);font-size:13.5px;margin-top:2px}
+  #themeBtn{background:var(--card);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;cursor:pointer;box-shadow:var(--shadow)}
+
+  .privacy{
+    display:flex;gap:10px;align-items:flex-start;background:var(--good-soft);color:var(--good);
+    border-radius:14px;padding:12px 16px;margin:14px 0 22px;font-size:14px;font-weight:600;
+  }
+  .privacy svg{flex:none;margin-top:2px}
+
+  /* Dropzone hero */
+  #dropzone{
+    border:2px dashed var(--line); background:var(--card); border-radius:22px;
+    padding:44px 24px; text-align:center; cursor:pointer; box-shadow:var(--shadow);
+    transition:border-color .15s, background .15s;
+  }
+  #dropzone.drag{border-color:var(--accent); background:var(--accent-soft)}
+  #dropzone:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  #dropzone h1{font-size:clamp(22px,4.5vw,30px);font-weight:900;letter-spacing:-.02em;margin:14px 0 6px;text-wrap:balance}
+  #dropzone p{color:var(--ink2);margin:0;max-width:34em;margin-inline:auto}
+  .dz-icon{width:64px;height:64px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}
+  .dz-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .btn{
+    border:none;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;
+    background:var(--accent);color:var(--accent-ink);
+  }
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  #status{margin-top:14px;font-size:14px;color:var(--ink2);min-height:1.4em}
+  #status.err{color:var(--bad);font-weight:600}
+
+  /* How-to */
+  details.howto{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  details.howto summary{padding:14px 18px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+  details.howto summary::-webkit-details-marker{display:none}
+  details.howto summary .chev{margin-left:auto;transition:transform .15s;color:var(--ink3)}
+  details.howto[open] summary .chev{transform:rotate(180deg)}
+  .howto ol{margin:0;padding:0 20px 18px 40px;color:var(--ink2)}
+  .howto li{margin:8px 0}
+  .howto b{color:var(--ink)}
+
+  /* Results */
+  #results{display:none}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:26px 0 14px}
+  .meta h2{font-size:20px;font-weight:900;letter-spacing:-.02em;margin:0}
+  .meta .when{color:var(--ink3);font-size:13px}
+  .meta .reset{margin-left:auto;background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;padding:4px}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .tile .k{font-size:11.5px;font-weight:700;letter-spacing:.07em;color:var(--ink3)}
+  .tile .v{font-size:28px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+  .tile .v.accent{color:var(--accent)} .tile .v.good{color:var(--good)} .tile .v.bad{color:var(--bad)} .tile .v.warn{color:var(--warn)}
+  .tile .sub{font-size:12px;color:var(--ink2);margin-top:2px}
+
+  .ratio{margin:14px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .ratio .k{font-size:11.5px;font-weight:700;letter-spacing:.07em;color:var(--ink3);margin-bottom:8px}
+  .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--card2)}
+  .bar span{height:100%}
+  .bar .b-mut{background:var(--good)} .bar .b-non{background:var(--accent)} .bar .b-fan{background:var(--warn)}
+  .bar span + span{border-left:2px solid var(--card)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;margin:20px 0 12px;-webkit-overflow-scrolling:touch}
+  .tab{
+    flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink2);white-space:nowrap;
+  }
+  .tab .n{font-variant-numeric:tabular-nums;color:var(--ink3);margin-left:6px}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .tab[aria-selected="true"] .n{color:var(--accent-ink);opacity:.75}
+  .tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+  .listbox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .toolbar{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+  .toolbar input[type="search"]{
+    flex:1;min-width:160px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+    background:var(--bg);color:var(--ink);font:inherit;
+  }
+  .toolbar input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .toolbar .csv{border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .tabdesc{padding:12px 16px 0;color:var(--ink2);font-size:13.5px}
+  ul.people{list-style:none;margin:0;padding:6px 0}
+  ul.people li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+  ul.people li:first-child{border-top:none}
+  .avatar{
+    flex:none;width:38px;height:38px;border-radius:50%;background:var(--card2);color:var(--ink2);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;text-transform:uppercase;
+  }
+  .who{min-width:0;flex:1}
+  .who a{font-weight:700;color:var(--ink);text-decoration:none;word-break:break-all}
+  .who a:hover{color:var(--accent);text-decoration:underline}
+  .who .d{font-size:12.5px;color:var(--ink3)}
+  .pill{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 10px}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .pill.gold{background:var(--warn-soft);color:var(--warn)}
+  .pill.bad{background:var(--bad-soft);color:var(--bad)}
+  .pill.good{background:var(--good-soft);color:var(--good)}
+  .empty{padding:36px 20px;text-align:center;color:var(--ink2)}
+  .more{display:block;width:100%;padding:13px;border:none;border-top:1px solid var(--line);background:var(--card2);font-weight:700;cursor:pointer}
+
+  .note{margin:16px 0;padding:12px 16px;border-radius:14px;background:var(--card2);color:var(--ink2);font-size:13.5px}
+  .note b{color:var(--ink)}
+
+  footer{margin-top:36px;color:var(--ink3);font-size:12.5px;text-align:center}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="wordmark">ακόλουθοι<span class="dot">.</span></div>
+      <div class="tagline">Στατιστικά followers για το Instagram — όλα στη συσκευή σου</div>
+    </div>
+    <button id="themeBtn" title="Εναλλαγή θέματος" aria-label="Εναλλαγή φωτεινού/σκούρου θέματος">🌗</button>
+  </header>
+
+  <div class="privacy">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <div>Δεν ζητάμε ποτέ κωδικό. Το αρχείο αναλύεται μόνο στον browser σου — δεν ανεβαίνει πουθενά.</div>
+  </div>
+
+  <div id="dropzone" tabindex="0" role="button" aria-label="Επιλογή αρχείου εξαγωγής Instagram">
+    <div class="dz-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    </div>
+    <h1>Ρίξε εδώ το ZIP από το Instagram</h1>
+    <p>Ή τα αρχεία JSON (followers_1.json, following.json…). Θα δεις ποιοι δεν σε ακολουθούν πίσω, ποιοι σε έκαναν unfollow, εκκρεμή αιτήματα και τους πρώτους σου followers.</p>
+    <div class="dz-actions">
+      <button class="btn" id="pickBtn">Επιλογή αρχείου</button>
+      <button class="btn ghost" id="demoBtn">Δες demo με δείγμα</button>
+    </div>
+    <div id="status" role="status"></div>
+  </div>
+  <input type="file" id="fileInput" accept=".zip,.json,application/zip,application/json" multiple hidden>
+
+  <details class="howto">
+    <summary>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+      Πώς κατεβάζω τα δεδομένα μου από το Instagram;
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <ol>
+      <li>Instagram → Προφίλ → <b>Ρυθμίσεις</b> → <b>Κέντρο λογαριασμών</b> → <b>Τα στοιχεία και τα δικαιώματά σου</b> → <b>Λήψη των πληροφοριών σου</b>.</li>
+      <li>Διάλεξε <b>Λήψη ή μεταφορά πληροφοριών</b> → τον λογαριασμό σου → <b>Ορισμένες από τις πληροφορίες σου</b>.</li>
+      <li>Τσέκαρε μόνο <b>«Ακόλουθοι και άτομα που ακολουθείτε»</b> (Followers and following) — έτσι το αρχείο θα είναι μικρό.</li>
+      <li>Μορφή: <b>JSON</b> (όχι HTML), εύρος: «Από πάντα». Πάτα <b>Δημιουργία αρχείων</b>.</li>
+      <li>Σε λίγα λεπτά θα λάβεις ειδοποίηση/email — κατέβασε το ZIP και ανέβασέ το εδώ όπως είναι.</li>
+    </ol>
+  </details>
+
+  <section id="results" aria-live="polite">
+    <div class="meta">
+      <h2>Η ανάλυσή σου</h2>
+      <span class="when" id="when"></span>
+      <button class="reset" id="resetBtn">Νέα ανάλυση</button>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="ratio">
+      <div class="k">ΣΥΝΘΕΣΗ ΑΥΤΩΝ ΠΟΥ ΑΚΟΛΟΥΘΕΙΣ + ΣΕ ΑΚΟΛΟΥΘΟΥΝ</div>
+      <div class="bar" id="ratioBar" role="img" aria-label="Αναλογία αμοιβαίων, μη ανταποδιδόμενων και θαυμαστών"></div>
+      <div class="legend" id="ratioLegend"></div>
+    </div>
+
+    <div id="compare"></div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <div class="listbox">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Αναζήτηση username…" aria-label="Αναζήτηση στη λίστα">
+        <button class="csv" id="csvBtn">Εξαγωγή CSV</button>
+      </div>
+      <div class="tabdesc" id="tabdesc"></div>
+      <ul class="people" id="list"></ul>
+      <div class="empty" id="empty" hidden></div>
+      <button class="more" id="moreBtn" hidden>Εμφάνιση περισσότερων</button>
+    </div>
+
+    <div class="note">
+      <b>Σημείωση:</b> Το Instagram δεν αποκαλύπτει ποιος σε μπλόκαρε. Όταν ανεβάζεις νέο export αργότερα,
+      η εφαρμογή συγκρίνει με το προηγούμενο (αποθηκεύεται μόνο σε αυτή τη συσκευή) και σου δείχνει ποιοι
+      <b>σε έκαναν unfollow, σε αφαίρεσαν ή σε μπλόκαραν</b> στο μεταξύ.
+    </div>
+  </section>
+
+  <footer>Ανεπίσημο εργαλείο · Δεν συνδέεται με το Instagram/Meta · Τα δεδομένα σου μένουν στη συσκευή σου</footer>
+</div>
+
+<script>
+'use strict';
+/* ---------- Theme ---------- */
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+});
+
+/* ---------- Minimal ZIP reader (store + deflate, via DecompressionStream) ---------- */
+async function readZipEntries(file){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let eocd = -1;
+  const min = Math.max(0, buf.length - 22 - 65536);
+  for (let i = buf.length - 22; i >= min; i--){
+    if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('Το αρχείο δεν μοιάζει με έγκυρο ZIP.');
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const td = new TextDecoder();
+  const entries = [];
+  for (let n = 0; n < count; n++){
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method   = dv.getUint16(off + 10, true);
+    const csize    = dv.getUint32(off + 20, true);
+    const nameLen  = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const cmtLen   = dv.getUint16(off + 32, true);
+    const localOff = dv.getUint32(off + 42, true);
+    const name = td.decode(buf.subarray(off + 46, off + 46 + nameLen));
+    entries.push({ name, method, csize, localOff });
+    off += 46 + nameLen + extraLen + cmtLen;
+  }
+  async function extract(e){
+    const nl = dv.getUint16(e.localOff + 26, true);
+    const xl = dv.getUint16(e.localOff + 28, true);
+    const start = e.localOff + 30 + nl + xl;
+    const data = buf.subarray(start, start + e.csize);
+    if (e.method === 0) return data;
+    if (e.method === 8){
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error('Μη υποστηριζόμενη συμπίεση ZIP (method ' + e.method + ')');
+  }
+  return { entries, extract };
+}
+
+/* ---------- Instagram export parsing ---------- */
+function fixEnc(s){ // Instagram escapes UTF-8 bytes as \u00XX
+  try { return decodeURIComponent(escape(s)); } catch { return s; }
+}
+function parseRelList(json){
+  let arr = Array.isArray(json) ? json : null;
+  if (!arr && json && typeof json === 'object'){
+    for (const v of Object.values(json)) if (Array.isArray(v)){ arr = v; break; }
+  }
+  if (!arr) return [];
+  const out = [];
+  for (const item of arr){
+    const s = item && item.string_list_data && item.string_list_data[0];
+    if (!s) continue;
+    let u = s.value || '';
+    if (!u && s.href) u = s.href.split('/').filter(Boolean).pop() || '';
+    if (!u) continue;
+    u = fixEnc(u);
+    out.push({ u, ts: s.timestamp || 0 });
+  }
+  return out;
+}
+function classify(path){
+  const base = path.toLowerCase().split('/').pop();
+  if (!base.endsWith('.json')) return null;
+  if (/^followers(_\d+)?\.json$/.test(base)) return 'followers';
+  if (base === 'following.json') return 'following';
+  if (base.includes('pending_follow_requests')) return 'pending';
+  if (base.includes('recently_unfollowed')) return 'youUnfollowed';
+  if (base.includes('blocked_')) return 'blocked';
+  return null;
+}
+
+/* ---------- State ---------- */
+const state = { data:null, tab:'non', filter:'', shown:400 };
+const SNAP_KEY = 'akolouthoi.snapshots.v1';
+
+function loadSnapshots(){
+  try { return JSON.parse(localStorage.getItem(SNAP_KEY)) || []; } catch { return []; }
+}
+function saveSnapshot(followers, following){
+  const snaps = loadSnapshots();
+  snaps.push({ date: Date.now(), followers: followers.map(p=>p.u), following: following.map(p=>p.u) });
+  while (snaps.length > 6) snaps.shift();
+  try { localStorage.setItem(SNAP_KEY, JSON.stringify(snaps)); } catch {}
+}
+
+/* ---------- Analysis ---------- */
+function analyse(files, isDemo){
+  const followers = files.followers || [];
+  const following = files.following || [];
+  const fset = new Set(followers.map(p=>p.u));
+  const gset = new Set(following.map(p=>p.u));
+  const tsOf = new Map(followers.map(p=>[p.u, p.ts]));
+
+  const non    = following.filter(p => !fset.has(p.u));            // δεν σε ακολουθούν πίσω
+  const fans   = followers.filter(p => !gset.has(p.u));            // δεν τους ακολουθείς
+  const mutual = followers.filter(p =>  gset.has(p.u));
+  const first  = followers.slice().filter(p=>p.ts).sort((a,b)=>a.ts-b.ts).slice(0, 200);
+  const pending = (files.pending || []).slice().sort((a,b)=>a.ts-b.ts);
+  const youUnfollowed = (files.youUnfollowed || []).slice().sort((a,b)=>b.ts-a.ts);
+  const blocked = (files.blocked || []).slice().sort((a,b)=>b.ts-a.ts);
+
+  // compare with previous snapshot
+  let lost = [], gained = [];
+  let prevDate = null;
+  if (!isDemo){
+    const snaps = loadSnapshots();
+    const prev = snaps.length ? snaps[snaps.length - 1] : null;
+    if (prev){
+      prevDate = prev.date;
+      const prevF = new Set(prev.followers);
+      lost   = prev.followers.filter(u => !fset.has(u)).map(u => ({ u, ts: 0 }));
+      gained = followers.filter(p => !prevF.has(p.u));
+    }
+    saveSnapshot(followers, following);
+  }
+  state.data = { followers, following, non, fans, mutual, first, pending, youUnfollowed, blocked, lost, gained, prevDate, tsOf, isDemo };
+}
+
+/* ---------- Rendering ---------- */
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('el-GR');
+function dstr(ts){
+  if (!ts) return '';
+  return new Date(ts * 1000).toLocaleDateString('el-GR', { day:'numeric', month:'short', year:'numeric' });
+}
+function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const TABS = [
+  { id:'non',     name:'Δεν σε ακολουθούν', tone:'accent', desc:'Τους ακολουθείς, αλλά δεν σε ακολουθούν πίσω.' },
+  { id:'lost',    name:'Σε έκαναν unfollow', tone:'bad', desc:'Ήταν followers στην προηγούμενη ανάλυση και τώρα λείπουν — unfollow, αφαίρεση ή μπλοκάρισμα.' },
+  { id:'fans',    name:'Θαυμαστές', tone:'good', desc:'Σε ακολουθούν, αλλά δεν τους ακολουθείς πίσω.' },
+  { id:'mutual',  name:'Αμοιβαίοι', tone:'good', desc:'Ακολουθείτε ο ένας τον άλλον.' },
+  { id:'pending', name:'Εκκρεμή αιτήματα', tone:'warn', desc:'Αιτήματα follow που έστειλες και δεν έχουν γίνει αποδεκτά — τα παλαιότερα πρώτα.' },
+  { id:'first',   name:'Πρώτοι followers', tone:'warn', desc:'Όσοι σε ακολουθούν περισσότερο καιρό, με βάση την ημερομηνία του follow.' },
+  { id:'gained',  name:'Νέοι followers', tone:'good', desc:'Νέοι followers από την προηγούμενη ανάλυση.' },
+  { id:'youUnfollowed', name:'Έκανες unfollow', tone:'accent', desc:'Λογαριασμοί που σταμάτησες να ακολουθείς πρόσφατα (από το export).' },
+  { id:'blocked', name:'Μπλοκαρισμένοι', tone:'bad', desc:'Λογαριασμοί που έχεις μπλοκάρει εσύ (από το export).' },
+];
+
+function render(){
+  const d = state.data;
+  $('results').style.display = 'block';
+  $('dropzone').style.display = 'none';
+  document.querySelector('.howto').style.display = 'none';
+
+  $('when').textContent = (d.isDemo ? 'Demo δεδομένα · ' : '') +
+    'Followers: ' + fmt(d.followers.length) + ' · Ακολουθείς: ' + fmt(d.following.length);
+
+  const pct = x => d.following.length ? Math.round(100 * x / d.following.length) : 0;
+  $('tiles').innerHTML = [
+    tile('FOLLOWERS', fmt(d.followers.length), ''),
+    tile('ΑΚΟΛΟΥΘΕΙΣ', fmt(d.following.length), ''),
+    tile('ΔΕΝ ΣΕ ΑΚΟΛΟΥΘΟΥΝ', fmt(d.non.length), 'accent', pct(d.non.length) + '% όσων ακολουθείς'),
+    tile('ΣΕ ΕΚΑΝΑΝ UNFOLLOW', d.prevDate || d.isDemo ? fmt(d.lost.length) : '—', 'bad',
+         d.prevDate ? 'από ' + new Date(d.prevDate).toLocaleDateString('el-GR') : (d.isDemo ? 'από προηγ. ανάλυση' : 'χρειάζεται 2η ανάλυση')),
+    tile('ΕΚΚΡΕΜΗ ΑΙΤΗΜΑΤΑ', fmt(d.pending.length), 'warn'),
+    tile('ΑΜΟΙΒΑΙΟΙ', fmt(d.mutual.length), 'good'),
+  ].join('');
+
+  // ratio bar: mutual / non / fans across union
+  const total = d.mutual.length + d.non.length + d.fans.length || 1;
+  const seg = (n, cls) => n ? '<span class="' + cls + '" style="width:' + (100 * n / total) + '%"></span>' : '';
+  $('ratioBar').innerHTML = seg(d.mutual.length,'b-mut') + seg(d.non.length,'b-non') + seg(d.fans.length,'b-fan');
+  $('ratioLegend').innerHTML =
+    '<span><i style="background:var(--good)"></i>Αμοιβαίοι ' + fmt(d.mutual.length) + '</span>' +
+    '<span><i style="background:var(--accent)"></i>Δεν σε ακολουθούν πίσω ' + fmt(d.non.length) + '</span>' +
+    '<span><i style="background:var(--warn)"></i>Θαυμαστές ' + fmt(d.fans.length) + '</span>';
+
+  $('compare').innerHTML = (!d.prevDate && !d.isDemo)
+    ? '<div class="note">💾 Αποθηκεύτηκε στιγμιότυπο σε αυτή τη συσκευή. Την επόμενη φορά που θα ανεβάσεις νέο export, θα δεις εδώ <b>ποιοι σε έκαναν unfollow και ποιοι νέοι σε ακολούθησαν</b>.</div>'
+    : '';
+
+  renderTabs();
+  renderList();
+}
+function tile(k, v, tone, sub){
+  return '<div class="tile"><div class="k">' + k + '</div><div class="v ' + (tone||'') + '">' + v + '</div>' +
+         (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>';
+}
+function renderTabs(){
+  const d = state.data;
+  $('tabs').innerHTML = TABS.map(t => {
+    const n = d[t.id].length;
+    return '<button class="tab" role="tab" data-tab="' + t.id + '" aria-selected="' + (state.tab === t.id) + '">' +
+           t.name + '<span class="n">' + fmt(n) + '</span></button>';
+  }).join('');
+}
+function rowsFor(tabId){
+  const d = state.data;
+  let rows = d[tabId];
+  if (state.filter){
+    const q = state.filter.toLowerCase();
+    rows = rows.filter(p => p.u.toLowerCase().includes(q));
+  }
+  return rows;
+}
+function renderList(){
+  const d = state.data;
+  const t = TABS.find(x => x.id === state.tab);
+  $('tabdesc').textContent = t.desc;
+  const rows = rowsFor(state.tab);
+  const now = Date.now() / 1000;
+  const slice = rows.slice(0, state.shown);
+  $('list').innerHTML = slice.map((p, i) => {
+    let pill = '', date = '';
+    if (state.tab === 'pending'){
+      date = p.ts ? 'Στάλθηκε ' + dstr(p.ts) : '';
+      if (p.ts && now - p.ts > 30 * 86400) pill = '<span class="pill warn">σε αναμονή καιρό</span>';
+    } else if (state.tab === 'first'){
+      date = p.ts ? 'Follower από ' + dstr(p.ts) : '';
+      if (i === 0 && !state.filter) pill = '<span class="pill gold">🥇 ο πρώτος σου</span>';
+      else if (i < 10 && !state.filter) pill = '<span class="pill good">top 10</span>';
+    } else if (state.tab === 'lost'){
+      pill = '<span class="pill bad">έφυγε</span>';
+    } else if (state.tab === 'gained'){
+      date = p.ts ? 'Follower από ' + dstr(p.ts) : '';
+      pill = '<span class="pill good">νέος</span>';
+    } else if (state.tab === 'youUnfollowed' || state.tab === 'blocked'){
+      date = p.ts ? dstr(p.ts) : '';
+    } else {
+      const ts = d.tsOf.get(p.u);
+      date = ts ? 'Follower από ' + dstr(ts) : '';
+    }
+    const uid = esc(p.u);
+    return '<li><div class="avatar" aria-hidden="true">' + uid.slice(0,1) + '</div>' +
+      '<div class="who"><a href="https://www.instagram.com/' + encodeURIComponent(p.u) + '/" target="_blank" rel="noopener">@' + uid + '</a>' +
+      (date ? '<div class="d">' + date + '</div>' : '') + '</div>' + pill + '</li>';
+  }).join('');
+  $('empty').hidden = rows.length > 0;
+  $('empty').textContent = state.filter ? 'Κανένα αποτέλεσμα για «' + state.filter + '».' : 'Κανείς εδώ — μπράβο! 🎉';
+  $('moreBtn').hidden = rows.length <= state.shown;
+  $('moreBtn').textContent = 'Εμφάνιση περισσότερων (' + fmt(rows.length - slice.length) + ' ακόμα)';
+}
+
+/* ---------- Events ---------- */
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  state.tab = b.dataset.tab; state.shown = 400;
+  renderTabs(); renderList();
+});
+$('search').addEventListener('input', e => { state.filter = e.target.value.trim(); state.shown = 400; renderList(); });
+$('moreBtn').addEventListener('click', () => { state.shown += 800; renderList(); });
+$('resetBtn').addEventListener('click', () => location.reload());
+$('csvBtn').addEventListener('click', () => {
+  const rows = rowsFor(state.tab);
+  const t = TABS.find(x => x.id === state.tab);
+  const csv = 'username,profile_url,date\n' + rows.map(p =>
+    '"' + p.u.replace(/"/g,'""') + '",https://www.instagram.com/' + p.u + '/,' + (p.ts ? new Date(p.ts*1000).toISOString().slice(0,10) : '')
+  ).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type:'text/csv;charset=utf-8' }));
+  a.download = 'akolouthoi-' + t.id + '.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+
+const dz = $('dropzone'), fi = $('fileInput'), statusEl = $('status');
+function setStatus(msg, err){ statusEl.textContent = msg; statusEl.className = err ? 'err' : ''; }
+$('pickBtn').addEventListener('click', e => { e.stopPropagation(); fi.click(); });
+dz.addEventListener('click', () => fi.click());
+dz.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fi.click(); } });
+['dragover','dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+dz.addEventListener('drop', e => handleFiles([...e.dataTransfer.files]));
+fi.addEventListener('change', () => handleFiles([...fi.files]));
+
+async function handleFiles(files){
+  if (!files.length) return;
+  setStatus('Ανάλυση…');
+  try {
+    const found = {};
+    for (const f of files){
+      if (/\.zip$/i.test(f.name) || f.type === 'application/zip'){
+        const zip = await readZipEntries(f);
+        for (const e of zip.entries){
+          const kind = classify(e.name);
+          if (!kind) continue;
+          const json = JSON.parse(new TextDecoder().decode(await zip.extract(e)));
+          (found[kind] = found[kind] || []).push(...parseRelList(json));
+        }
+      } else if (/\.json$/i.test(f.name)){
+        const kind = classify(f.name);
+        if (!kind) continue;
+        const json = JSON.parse(await f.text());
+        (found[kind] = found[kind] || []).push(...parseRelList(json));
+      }
+    }
+    if (!found.followers && !found.following){
+      setStatus('Δεν βρέθηκαν αρχεία followers/following. Βεβαιώσου ότι επέλεξες μορφή JSON και την ενότητα «Ακόλουθοι και άτομα που ακολουθείτε».', true);
+      return;
+    }
+    setStatus('');
+    analyse(found, false);
+    render();
+    window.scrollTo({ top: 0 });
+  } catch (err){
+    console.error(err);
+    setStatus('Σφάλμα: ' + err.message, true);
+  }
+}
+
+/* ---------- Demo data ---------- */
+$('demoBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  const names = ['maria.k','giorgos_ath','elena_travel','nikos.fit','katerina__z','dimitris.ph','sofia_art','panos_gr','anna_bakes','vasilis.dev','ioanna.style','kostas_moto','eleni_yoga','alex_skg','christina.mkp','petros_runs','danai_reads','stelios.gtr','marina_sea','thanos_chef','zoe_paints','iasonas_v','myrto.design','fotis_drums','lydia_dance','orfeas.film','melina_cats','aris_climb','niki_gardens','babis_bbq'];
+  const now = Math.floor(Date.now() / 1000);
+  const followers = [], following = [];
+  names.forEach((u, i) => {
+    const ts = now - (names.length - i) * 37 * 86400 - i * 51234;
+    if (i % 5 !== 1) followers.push({ u, ts });          // κάποιοι δεν σε ακολουθούν
+    if (i % 7 !== 3) following.push({ u, ts: 0 });        // κάποιους δεν τους ακολουθείς
+  });
+  const pending = [
+    { u:'famous_chef_gr', ts: now - 96 * 86400 },
+    { u:'travel.vlogger', ts: now - 41 * 86400 },
+    { u:'new_cafe_koukaki', ts: now - 3 * 86400 },
+  ];
+  analyse({ followers, following, pending,
+            youUnfollowed:[{ u:'old_meme_page', ts: now - 12 * 86400 }],
+            blocked:[{ u:'spam.account.123', ts: now - 200 * 86400 }] }, true);
+  state.data.lost = [{ u:'ghost_user_77', ts: 0 }, { u:'random.bot.acc', ts: 0 }];
+  state.data.gained = [{ u:'niki_gardens', ts: now - 2 * 86400 }];
+  state.data.prevDate = Date.now() - 14 * 86400000;
+  render();
+});
+</script>
